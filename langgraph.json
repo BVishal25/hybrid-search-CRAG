@@ -1,0 +1,7 @@
+{
+    "dependencies": ["."],
+    "graphs": {
+        "crag": "./src/hybrid_search_crag/agent.py:crag_app"
+    },
+    "env": ".env"
+}

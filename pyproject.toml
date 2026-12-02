@@ -1,0 +1,36 @@
+[project]
+name = "hybrid-search-crag"
+version = "0.1.0"
+description = "Corrective RAG (CRAG) agent powered by Qdrant hybrid search (BGE + BM25 + RRF + Cross-Encoder), FastMCP, and LangGraph with Tavily web search fallback."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastmcp>=2.14.0,<3.0.0",
+    "langchain-community>=0.4.0",
+    "langchain-core>=1.0.0",
+    "langchain-google-genai>=4.0.0",
+    "langchain-text-splitters>=1.0.0",
+    "langgraph>=1.0.0",
+    "langgraph-cli[inmem]>=0.4.0",
+    "pydantic>=2.10.0",
+    "pypdf>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "qdrant-client[fastembed]>=1.15.0",
+    "sentence-transformers>=5.0.0",
+    "tavily-python>=0.7.0",
+]
+
+[project.scripts]
+crag-ingest = "hybrid_search_crag.ingest:main"
+crag-mcp = "hybrid_search_crag.mcp_server:main"
+crag-agent = "hybrid_search_crag.agent:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.14.0"]
+build-backend = "uv_build"
